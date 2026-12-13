@@ -1,0 +1,3 @@
+# Preserve the released bytes and SHA-256 across checkouts.
+* -text
+*.wav binary

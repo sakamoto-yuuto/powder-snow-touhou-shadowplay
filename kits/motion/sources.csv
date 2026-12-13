@@ -1,0 +1,37 @@
+clip,source,trial,input,start_s,end_s,purpose
+pirouette,CMU,05_11,05.asf + 05_11.amc,0,4.9,侧踏后连续双转，右臂扬至斜上
+arabesque,CMU,05_07,05.asf + 05_07.amc,2.1,9.85,小跳、单足后抬、偏轴回旋后定点
+jete,CMU,05_19,05.asf + 05_19.amc,0.55,6.5,交叉步起跳，空中绕转，双臂高举后放下
+unfurl,CMU,05_02,05.asf + 05_02.amc,2.65,8.8,换臂划弧、原地转身后舒展
+fold,CMU,49_13,49.asf + 49_13.amc,0.85,4.35,单足重心，双臂从高位收回，躬身垂首
+balance,CMU,49_18,49.asf + 49_18.amc,0.8,5.85,从高位徐徐平展双臂，右膝提起
+leap,CMU,49_04,49.asf + 49_04.amc,0.1,2.05,助跑，轻跃展臂，单足落地
+reach,CMU,15_07,15.asf + 15_07.amc,13.65,16.55,两臂前上伸展，踮脚，落回脚跟
+pickup,CMU,137_22,137.asf + 137_22.amc,3.75,10.8,小步前移，右手俯身拾取，再捧至胸口
+kneel,CMU,23_03,23.asf + 23_03.amc,0,5.8,右手前探，单膝跪下，再起身
+tears,CMU,80_46,80.asf + 80_46.amc,0.7,7.95,双手靠近下颌，低头掩面
+orbit_a,CMU,20_09,20.asf + 20_09.amc,0,5.4,双人环舞 A，跳步绕圈
+orbit_b,CMU,21_09,21.asf + 21_09.amc,0,5.4,双人环舞 B，跳步绕圈
+pivot_a,CMU,20_10,20.asf + 20_10.amc,0.55,4.25,双人同心转 A，右手牵引，左臂打开
+pivot_b,CMU,21_10,21.asf + 21_10.amc,0.55,4.25,双人同心转 B，右手牵引，左臂打开
+walk,ACCAD Female 1,B03,Female1_bvh.zip,0.15,7.45,自然连续直行
+arrive,ACCAD Female 1,B02 T2,Female1_bvh.zip,0,4.85,走近后合足停下
+retreat,ACCAD Female 1,B08,Female1_bvh.zip,2.6,9.7,退步后停顿，再向前走
+about,ACCAD Female 1,B15,Female1_bvh.zip,2.6,9.7,行进间转身折返
+pursue,ACCAD Female 1,C05,Female1_bvh.zip,0.55,5.1,由站立起步，迈步加速成跑
+halt,ACCAD Female 1,C02,Female1_bvh.zip,0,3.1,急跑后刹步，身体回稳
+look,ACCAD Female 1,A04,Female1_bvh.zip,6.65,13.8,女性回首、低头，再抬起
+stride,ACCAD Male 1,B3,Male1_bvh.zip,0.15,5.95,男性平速直行，自然摆臂
+settle,ACCAD Male 1,B2,Male1_bvh.zip,1.7,7.45,男性减速，合步停住
+turnback,ACCAD Male 1,B15,Male1_bvh.zip,1.95,8.8,男性步行中转身折返
+glance,ACCAD Male 1,A4,Male1_bvh.zip,9.45,12.1,男性低头后向左回望，转回正面
+pockets,100STYLE,HandsInPockets_FW,HandsInPockets_FW.bvh,100.5,103.9,双手揣兜、微低头慢行
+pocket_turn,100STYLE,HandsInPockets_FW,HandsInPockets_FW.bvh,75.5,80.5,双手揣兜、低头走弧线
+pocket_idle,100STYLE,HandsInPockets_ID,HandsInPockets_ID.bvh,5.1,11.45,手移向口袋，换重心停步低头
+slowstop,CMU,16_33,16.asf + 16_33.amc,0,2.35,缓行收步，视线下垂
+jog,CMU,16_36,16.asf + 16_36.amc,0.05,1.55,轻跑直行
+jogstop,CMU,104_09,104.asf + 104_09.amc,0,2.85,小跑减速，落步停稳
+touch,CMU,23_04,23.asf + 23_04.amc,0.05,3.85,走近，右臂前伸，手停在对方肩旁
+downcast,CMU,111_14,111.asf + 111_14.amc,0.7,8.9,垂首慢行，落肩转向
+medal_throw,CMU,111_33,111.asf + 111_33.amc,5,7.82,右手空掷。CMU 动捕与手工关键姿态
+medal_memory,CMU,111_33,111.asf + 111_33.amc,4.79,7.46,退步、开步、举手、挥出。CMU 动捕与手工关键姿态

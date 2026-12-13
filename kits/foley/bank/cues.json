@@ -1,0 +1,142 @@
+{
+  "key1": {
+    "path": "key1.wav",
+    "duration": 0.214,
+    "transient": 0.022,
+    "peak_at": 0.02296,
+    "peak_dbfs": -5.3,
+    "audition": 0.26,
+    "audition_trim_db": -3.1,
+    "use": "左侧字母键，较有分量"
+  },
+  "key2": {
+    "path": "key2.wav",
+    "duration": 0.231,
+    "transient": 0.018,
+    "peak_at": 0.01963,
+    "peak_dbfs": -5.3,
+    "audition": 0.68,
+    "audition_trim_db": -3.1,
+    "use": "偏低的中排字母键"
+  },
+  "key3": {
+    "path": "key3.wav",
+    "duration": 0.205,
+    "transient": 0.021,
+    "peak_at": 0.02342,
+    "peak_dbfs": -5.3,
+    "audition": 1.1,
+    "audition_trim_db": -3.1,
+    "use": "右侧短键，快速连打"
+  },
+  "key4": {
+    "path": "key4.wav",
+    "duration": 0.218,
+    "transient": 0.023,
+    "peak_at": 0.02579,
+    "peak_dbfs": -5.3,
+    "audition": 1.52,
+    "audition_trim_db": -3.1,
+    "use": "中间短键，衔接停顿"
+  },
+  "key5": {
+    "path": "key5.wav",
+    "duration": 0.244,
+    "transient": 0.019,
+    "peak_at": 0.0209,
+    "peak_dbfs": -5.3,
+    "audition": 1.94,
+    "audition_trim_db": -3.1,
+    "use": "偏亮的右侧键，回弹稍晚"
+  },
+  "enter": {
+    "path": "enter.wav",
+    "duration": 0.26,
+    "transient": 0.025,
+    "peak_at": 0.02552,
+    "peak_dbfs": -5.3,
+    "audition": 2.52,
+    "audition_trim_db": -2.5,
+    "use": "提交对话，按下后有较软的回弹"
+  },
+  "mouse": {
+    "path": "mouse.wav",
+    "duration": 0.208,
+    "transient": 0.015,
+    "peak_at": 0.01517,
+    "peak_dbfs": -5.5,
+    "audition": 3.12,
+    "audition_trim_db": -2.2,
+    "use": "切换视图或勾选参数，含抬指"
+  },
+  "message": {
+    "path": "message.wav",
+    "duration": 0.662,
+    "transient": 0.012,
+    "peak_at": 0.02177,
+    "peak_dbfs": -6.5,
+    "audition": 3.71,
+    "audition_trim_db": -10.5,
+    "use": "对话气泡出现，第二音在 0.114 秒"
+  },
+  "pencil": {
+    "path": "pencil.wav",
+    "duration": 1.315,
+    "transient": 0.038,
+    "peak_at": 0.039,
+    "peak_dbfs": -5.8,
+    "audition": 4.81,
+    "audition_trim_db": -4.5,
+    "use": "病房书写，六笔之间留出一次换行"
+  },
+  "page": {
+    "path": "page.wav",
+    "duration": 1.023,
+    "transient": 0.617,
+    "peak_at": 0.62187,
+    "peak_dbfs": -5.9,
+    "audition": 6.54,
+    "audition_trim_db": -4.7,
+    "use": "翻开手本或举纸，纸面落下时对齐"
+  },
+  "relay": {
+    "path": "relay.wav",
+    "duration": 0.325,
+    "transient": 0.035,
+    "peak_at": 0.03665,
+    "peak_dbfs": -5.3,
+    "audition": 7.98,
+    "audition_trim_db": -2.8,
+    "use": "舞台灯通电或切黑"
+  },
+  "projector": {
+    "path": "projector.wav",
+    "duration": 0.672,
+    "transient": 0.331,
+    "peak_at": 0.33815,
+    "peak_dbfs": -5.25,
+    "audition": 8.88,
+    "audition_trim_db": -3.4,
+    "use": "放映换镜或 A/B 版本切换，锁止时对齐"
+  },
+  "inhale": {
+    "path": "inhale.wav",
+    "duration": 0.835,
+    "transient": 0.698,
+    "peak_at": 0.69923,
+    "peak_dbfs": -5.97,
+    "audition": 10.08,
+    "audition_trim_db": -5.3,
+    "use": "模型转到实拍，气流收束接画面"
+  },
+  "chime": {
+    "path": "chime.wav",
+    "duration": 1.526,
+    "transient": 0.015,
+    "peak_at": 0.0605,
+    "peak_dbfs": -6.6,
+    "audition": 11.12,
+    "audition_trim_db": -11.5,
+    "use": "批准版本或挂带落掌，仅点一次"
+  }
+}

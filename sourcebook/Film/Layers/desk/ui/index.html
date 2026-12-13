@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>POWDER SNOW · 字幕校样室</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="desk.css">
+<script defer src="desk.js"></script>
+</head>
+<body>
+<svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="lens" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="6.9"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H3m18 0h-6V4M3 15h6v5m6 0v-5h6"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.3 8.3 0 1 1 1.4 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14m14-14v14L9 12Z"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5v14l10-7Z"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m5-5-5 5-5-5m-3 5v5h16v-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<aside id="sidebar" aria-label="选择字幕">
+  <header>
+    <svg id="mark" aria-hidden="true" viewBox="0 0 40 40"><path fill="#a43d4c" d="M20 0Q22 17 38 20Q22 22 20 40Q18 22 2 20Q18 17 20 0"/><path fill="#395e79" d="M33 0Q34 6 40 7Q34 8 33 14Q32 8 26 7Q32 6 33 0"/><path fill="#f8f7f3" d="M20 13 23 20 20 27 17 20Z"/></svg>
+    <h1><span>POWDER SNOW</span>字幕校样室</h1>
+    <button class="icon" id="shortcuts" title="快捷键" aria-label="快捷键">?</button>
+    <button class="icon" id="closeDrawer" aria-label="收起列表"><svg><use href="#close"/></svg></button>
+  </header>
+  <div class="options">
+    <nav id="editions" class="rail" aria-label="片版">
+      <button data-value="Live" aria-pressed="true">Live</button>
+      <button data-value="TV" aria-pressed="false">TV</button>
+      <button data-value="Live-UHD" aria-pressed="false">Live-UHD</button>
+    </nav>
+    <label id="searchbox"><svg><use href="#lens"/></svg><input type="search" id="search" autocomplete="off" aria-label="搜索日文、中文、人物或编号" placeholder="搜索日文、中文、人物或编号"></label>
+    <nav id="filters" aria-label="筛选">
+      <button data-value="all" aria-pressed="true">全部</button>
+      <button data-value="speech" aria-pressed="false">对白</button>
+      <button data-value="lyric" aria-pressed="false">歌词</button>
+      <button data-value="edited" aria-pressed="false">已改 <span id="count">0</span></button>
+    </nav>
+  </div>
+  <nav id="cues" aria-label="字幕列表"></nav>
+  <footer><span id="total"></span><span id="storage" role="status"></span>
+    <button id="drafts" title="管理草稿 · Ctrl + S" aria-haspopup="dialog" aria-keyshortcuts="Control+S" disabled>草稿管理 <span aria-hidden="true">↗</span></button>
+  </footer>
+</aside>
+<main>
+  <section id="monitor" aria-label="逐帧预览">
+    <div id="toolbar">
+      <button id="drawer" aria-label="选择字幕" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div id="scene"><span id="version"></span><b id="number"></b><span id="person"></span></div>
+      <div class="rail" id="modes" role="group" aria-label="预览图层">
+        <button data-value="mix" aria-pressed="true">合成</button>
+        <button data-value="matte" aria-pressed="false">透明格</button>
+        <button data-value="plate" aria-pressed="false">净片</button>
+      </div>
+      <span id="resolution"></span>
+      <button class="icon" id="expand" title="放大监看区 · F" aria-label="放大监看区"><svg><use href="#full"/></svg></button>
+    </div>
+    <div id="stage">
+      <img alt="当前字幕帧" id="picture" draggable="false" hidden>
+      <output id="offsets" hidden></output>
+      <div id="notice" role="status"><span id="noticeText">正在读取字幕…</span><button id="retry" hidden>重试</button></div>
+    </div>
+    <div id="transport">
+      <button id="preview" disabled><svg><use href="#play"/></svg>动效预览</button>
+      <div id="steps">
+        <button id="before" class="icon" aria-label="上一帧" title="上一帧 · ←"><svg><use href="#prev"/></svg></button>
+        <output id="time">00:00.000</output>
+        <button id="after" class="icon" aria-label="下一帧" title="下一帧 · →"><svg><use href="#next"/></svg></button>
+      </div>
+      <div id="ruler"><div id="ticks"></div><input type="range" min="0" max="1" value="0" id="frame" disabled aria-label="本句时间尺"><span id="in"></span><span id="out"></span></div>
+      <span id="serial" title="从 0 开始的原片帧号"></span>
+    </div>
+    <div id="messages">
+      <button id="problem" hidden></button>
+      <div id="job" hidden>
+        <div id="jobInfo"><span id="jobText" role="status"></span><progress id="bar" max="1"></progress><span id="jobDetail"></span></div>
+        <button id="reveal" hidden>打开目录</button>
+        <button id="replay" hidden>播放</button>
+        <button id="continue" hidden>重新查询</button>
+        <button id="dismiss" class="icon" aria-label="关闭任务提示" hidden><svg><use href="#close"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="editor" aria-label="改字与导出">
+    <fieldset disabled id="inputs">
+      <div id="fields">
+        <label><span><span id="sourceLanguage">日文</span><small id="guide"></small><small id="moveTip">拖动画面调整位置</small></span><input id="ja" lang="ja" autocomplete="off" spellcheck="false"></label>
+        <label><span>中文 <small id="length"></small></span><input id="zh" autocomplete="off" spellcheck="false"></label>
+        <label id="highlight"><span>强调字 <small>可留空</small></span><input id="accent" lang="ja" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div id="actions">
+        <div id="transforms">
+          <label title="水平偏移，按 1920 × 1080 计算">水平<input id="dx" type="number" min="-600" max="600" value="0" step="1"></label>
+          <label title="垂直偏移，按 1920 × 1080 计算">垂直<input id="dy" type="number" min="-420" max="420" value="0" step="1"></label>
+          <label>缩放<input id="scale" type="number" min="75" max="120" value="100" step="1"><span>%</span></label>
+        </div>
+        <button id="resetCue" disabled><svg><use href="#reset"/></svg>重置本句</button>
+        <div id="exports">
+          <button id="fullExport" disabled>导出整轨与成片</button>
+          <button id="patch" class="primary" disabled title="按原片尺寸输出本句透明 MOV 与入出帧说明"><svg><use href="#save"/></svg>导出本句透明补丁</button>
+        </div>
+      </div>
+    </fieldset>
+  </section>
+</main>
+<button id="shade" aria-label="收起字幕列表" tabindex="-1"></button>
+<dialog id="draftDialog" aria-labelledby="draftTitle">
+  <div class="draftHeading">
+    <h2 id="draftTitle">草稿管理</h2>
+    <button class="icon" data-close aria-label="关闭草稿管理"><svg><use href="#close"/></svg></button>
+  </div>
+  <p id="draftStats"></p>
+  <div id="draftChoices">
+    <input id="draftFile" type="file" accept=".json,application/json" hidden>
+    <button id="importDraft" autofocus>导入草稿<span>JSON / edit.json</span></button>
+    <button id="exportDraft">导出草稿<span>UTF-8 JSON</span></button>
+    <button id="undoDraft" hidden>恢复上一版<span></span></button>
+  </div>
+  <p id="draftInfo" role="status"></p>
+  <div id="review" hidden>
+    <ul id="differences" tabindex="0" aria-label="改动明细"></ul>
+    <div class="dialogBtns"><button data-close>取消</button><button id="applyDraft" class="primary">确认导入</button></div>
+  </div>
+</dialog>
+<dialog id="confirm">
+  <h2>导出整轨与成片</h2>
+  <p id="confirmText"></p>
+  <p>请预留约 5–15 GB 空间。原文件会保留。</p>
+  <div class="dialogBtns"><button data-close autofocus>取消</button><button id="start" class="primary">开始导出</button></div>
+</dialog>
+<dialog id="player">
+  <div><h2 id="playTitle"></h2><button class="icon" data-close aria-label="关闭播放"><svg><use href="#close"/></svg></button></div>
+  <video controls playsinline preload="none"></video><p id="playNote" role="status" hidden></p>
+</dialog>
+<dialog id="keys">
+  <h2>快捷键</h2>
+  <dl>
+    <dt>草稿管理</dt><dd>Ctrl + S</dd>
+    <dt>搜索字幕</dt><dd>Ctrl + F</dd>
+    <dt>上一句 / 下一句</dt><dd>Alt + ↑ / ↓</dd>
+    <dt>上一帧 / 下一帧</dt><dd>← / →</dd>
+    <dt>移动本句对白</dt><dd>拖动画面</dd>
+    <dt>放大或还原监看区</dt><dd>F</dd>
+    <dt>关闭或退出放大</dt><dd>Esc</dd>
+  </dl>
+  <div class="dialogBtns"><button data-close>关闭</button></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>双语排字台 · Powder Snow</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="seal" aria-hidden="true">字</span>
+      <div><h1>双语排字台</h1><small>POWDER SNOW &nbsp; / &nbsp; TYPE</small></div>
+    </div>
+    <div class="actions">
+      <button id="json" type="button">导出 JSON</button>
+      <button id="save" class="solid" type="button">导出 SVG <span aria-hidden="true">↓</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="viewer" aria-label="单时刻预览">
+      <div class="row"><strong>排版预览</strong><span class="mono" id="count"></span></div>
+      <div id="stage"></div>
+      <div class="row seek">
+        <label for="clock">时间 <span class="mono">ms</span></label>
+        <input id="clock" type="number" min="0" max="7000" value="1800" step="1">
+        <input id="time" type="range" min="0" max="7000" value="1800" aria-label="拖动时间">
+        <span class="mono">7.000 s</span>
+      </div>
+      <div class="lanes" aria-label="点击句段定位"><div id="upper"></div><div id="lower"></div></div>
+      <div class="row paper">
+        <label for="light">纸面亮度</label>
+        <button type="button" id="night">黑</button>
+        <input id="light" type="range" min="0" max="100" value="100">
+        <button type="button" id="day">白</button>
+        <output for="light" id="level"></output>
+      </div>
+    </section>
+    <section class="editor" aria-label="文字与排版">
+      <div class="row"><strong>编辑句段</strong><span class="mono" id="span"></span></div>
+      <div id="tabs"></div>
+      <label for="primary">日文原文</label>
+      <input type="text" id="primary" lang="ja" maxlength="100" autocomplete="off" spellcheck="false">
+      <label for="sub">中文译文</label>
+      <input type="text" id="sub" maxlength="100" autocomplete="off" spellcheck="false">
+      <div class="rule"></div>
+      <div class="row"><label for="motion">入场方式</label>
+        <select id="motion">
+          <option value="rise">斜升</option><option value="glide">平移</option>
+          <option value="script">倾写</option><option value="pulse">缩放</option>
+        </select>
+      </div>
+      <div class="row"><label for="track">字距</label><output id="trackValue" for="track"></output></div>
+      <input id="track" type="range" min="0" max="100">
+      <div class="row"><label for="arc">弧高</label><output id="arcValue" for="arc"></output></div>
+      <input id="arc" type="range" min="-80" max="80">
+      <div class="row"><label for="step">逐字间隔</label><output id="stepValue" for="step"></output></div>
+      <input id="step" type="range" min="0" max="300">
+      <p id="note" role="status"></p>
+      <button type="button" id="reset">还原本句</button>
+    </section>
+  </main>
+  <footer>本地试排 · 刷新即重置。JSON 保存三句，SVG 只保存当前时刻的透明字层。</footer>
+  <script type="application/json" id="fixture">[
+  {
+    "start_ms": 0,
+    "end_ms": 2600,
+    "units": ["北", "を", "探", "す"],
+    "translation": "寻找北方",
+    "hits_ms": [0, 400, 950, 1210],
+    "motion": "rise",
+    "track": 12,
+    "arc": 45
+  },
+  {
+    "start_ms": 1200,
+    "end_ms": 3900,
+    "units": ["経路", " 07"],
+    "translation": "第七号路线",
+    "motion": "script",
+    "track": 6,
+    "arc": 0
+  },
+  {
+    "start_ms": 3900,
+    "end_ms": 7000,
+    "units": ["地", "図", "を", "更", "新"],
+    "translation": "地图已更新",
+    "motion": "pulse",
+    "step_ms": 110
+  }
+]</script>
+</body>
+</html>

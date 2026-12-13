@@ -1,0 +1,29 @@
+#version 430
+layout(local_size_x=128) in;
+layout(std430,binding=1) readonly buffer Result { vec4 point[]; };
+layout(std430,binding=2) readonly buffer Adjacent {uint offset[];};
+layout(std430,binding=3) readonly buffer Ring {int index[];};
+layout(std430,binding=4) readonly buffer Select {uint address[];};
+layout(std430,binding=5) writeonly buffer Position {float pos[];};
+layout(std430,binding=6) writeonly buffer Normal {float nrm[];};
+uniform uint count;
+void main(){
+    uint i=gl_GlobalInvocationID.x;
+    if(i>=count)return;
+    uint j=address[i];
+    vec3 p=point[j].xyz;
+    uint a=offset[j];uint b=offset[j+1];
+    vec3 n=vec3(.0);
+    for(uint k=a;k<b;k++){
+        vec3 x=point[index[k*3]].xyz-p;
+        vec3 y=point[index[k*3+1]].xyz-p;
+        int z=index[k*3+2];
+        vec3 d=z>=0?cross(point[z].xyz-p,y-x):cross(x,y);
+        float cosine=dot(x,y)*inversesqrt(max(1e-30,dot(x,x)*dot(y,y)));
+        float angle=acos(clamp(cosine,-1.,1.));
+        n+=d*(angle*inversesqrt(max(1e-30,dot(d,d))));
+    }
+    n=dot(n,n)<1.e-13?normalize(p+vec3(.0001)):normalize(n);
+    pos[3*i]=p.x;pos[3*i+1]=p.y;pos[3*i+2]=p.z;
+    nrm[3*i]=n.x;nrm[3*i+1]=n.y;nrm[3*i+2]=n.z;
+}

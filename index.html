@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <title>POWDER SNOW · 黑白剪影制作工具</title>
+  <link rel="stylesheet" href="portal/site.css">
+  <script defer src="portal/data.js"></script>
+  <script defer src="portal/site.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<div class="page">
+  <header class="mast" id="start">
+    <a class="mark" href="#start"><b aria-hidden="true">✳</b><span>POWDER SNOW</span></a>
+    <nav aria-label="章节导航">
+      <a href="#kits">工具</a><a href="#prompt">提示词</a><a href="#story">分镜</a><a href="#library">源码</a><a href="#thanks">致谢</a>
+    </nav>
+    <span class="edition">OPEN&nbsp;&nbsp; / &nbsp;&nbsp;01</span>
+  </header>
+  <main id="main">
+    <noscript>静态文档可直接从 <a href="README.md">README.md</a> 阅读。开启 JavaScript 可使用复制、检索及三维预览。</noscript>
+    <section class="cover" aria-labelledby="head">
+      <div class="cover-text">
+        <p class="eyebrow"><i></i> 黑白剪影制作工具<span>V 1.0.0</span></p>
+        <h1 id="head">POWDER<br><em>SNOW</em></h1>
+        <p class="intro">从指尖接住道具的那一帧，到最后一句字幕淡出。<br>把这支剪影 MV 的做法拆开，交给下一位创作者。</p>
+        <div class="row">
+          <button class="bold" data-copy="prompt" type="button">复制制作提示词 <span>⧉</span></button>
+          <a class="btn" href="kits/titles/demo.html">打开排字台 <span>↗</span></a>
+        </div>
+      </div>
+      <figure class="cover-art">
+        <div class="view" id="view"><canvas id="flake" width="680" height="680" aria-label="来自舞台工具的六臂雪晶，可拖动查看不同角度"></canvas></div>
+        <span class="plate">FIG.&nbsp;01</span><span class="sign">＋</span>
+        <figcaption><label for="turn">旋转雪晶</label><input id="turn" type="range" min="-180" max="180" step="1" value="18" aria-label="旋转雪晶"><output id="deg" for="turn">18°</output><button id="reset" type="button">归位</button></figcaption>
+      </figure>
+    </section>
+    <aside class="strip"><p><strong>06</strong> 组独立工具</p><p><strong>643</strong> 份制作源码</p><p><strong>14</strong> 个原创拟音</p><a href="README.md">阅读使用说明 ↗</a></aside>
+    <section class="chapter" id="kits">
+      <div class="section-title"><small>01 / TOOLKIT</small><h2>从哪一步开始？</h2><a href="docs/checks.md">环境与验证 ↗</a></div>
+      <div id="cards"></div>
+      <div class="sound">
+        <div><span class="wave" aria-hidden="true">╱╲╱╲</span><b>桌面拟音合辑</b><small>14 CUES &nbsp; / &nbsp; 13.8 S</small></div>
+        <audio id="bank" preload="metadata" controls aria-label="试听十四个自制音效" src="kits/foley/bank/audition.wav"></audio>
+        <a href="kits/foley/bank/audition.wav" download>保存 WAV ↓</a>
+      </div>
+    </section>
+    <section class="chapter" id="prompt">
+      <div class="section-title"><small>02 / DIRECTION</small><h2>一份可复用的制作委托</h2><a href="docs/reproduce.md">看复现指南 ↗</a></div>
+      <div class="prompt-grid">
+        <div><small class="accent">CODEX &nbsp; / &nbsp; GPT-6.3 ASTRA</small>
+          <p>准备自己的歌曲和可用素材，把它们放在 <code>inputs/</code>。复制这 22 条制作要求，在最后加上你的故事，或者从一张折成小船的排练单开始。</p>
+          <p>先看 12 秒试段，逐帧核对重心、接物与反色，再铺开全曲。提示词不会还原未提供的角色、音源或原始工程。</p>
+          <div class="row"><button data-copy="prompt" type="button" class="bold">复制全文 <span>⧉</span></button><a class="btn" href="PROMPT.zh-CN.txt" download>保存 TXT ↓</a></div>
+        </div>
+        <pre id="brief" tabindex="0" aria-label="完整制作提示词"></pre>
+      </div>
+    </section>
+    <section class="chapter" id="story">
+      <div class="section-title"><small>03 / STORYBOARD</small><h2>一根指挥棒的两次交接</h2><a href="examples/shots.csv" download>保存分镜表 ↓</a></div>
+      <p class="lede">12 秒原创器乐分镜练习。选一个镜头，看看人物何时看、何时走、何时松手。刻度是帧号。</p>
+      <div class="timeline" id="shots" role="group" aria-label="选择镜头"></div>
+      <div id="shot" aria-live="polite"></div>
+    </section>
+    <section class="chapter" id="library">
+      <div class="section-title"><small>04 / SOURCEBOOK</small><h2>制作源码</h2><a href="docs/sourcebook.md">五条阅读路线 ↗</a></div>
+      <p class="lede">历史脚本可能依赖未公开的工程或数据。移植前请先读输入输出。想直接运行，可以从上方六组工具开始。</p>
+      <div class="filters">
+        <input type="search" id="query" aria-label="搜索源码" placeholder="文件名、函数或依赖，例如 hand contact" autocomplete="off" spellcheck="false">
+        <select id="group" aria-label="选择源码分类"><option value="">全部分类</option></select>
+        <button id="clear" type="button">清空</button>
+      </div>
+      <div class="status"><span id="nresults" aria-live="polite"></span><span>56,426 LINES &nbsp; / &nbsp; 14 GROUPS</span></div>
+      <ol id="catalog"></ol>
+      <button id="more" class="btn" type="button">再看 10 项 ↓</button>
+    </section>
+    <section class="chapter" id="thanks">
+      <div class="section-title"><small>05 / THANKS</small><h2>把名字留下来</h2><a href="ACKNOWLEDGEMENTS.md">完整致谢 ↗</a></div>
+      <div class="thanks">
+        <div><h3>YILING0013 <span>/</span> quad-retopology</h3>
+          <p>感谢作者公开四边面重拓扑与布线的方法。我们用它检查眼周，并对刘海、衣袖与裤腿做过局部优化试验。眼周样本的 24 条环，每条从 4 个位置重新选边，96 次都和预期一致。</p>
+          <a href="https://github.com/YILING0013/quad-retopology" rel="noreferrer" target="_blank">访问作者仓库 ↗</a>
+        </div>
+        <div><p>感谢动作数据的创作者和开源工具社区。投稿前，请按实际使用的素材保留作者、来源、改动和许可信息。</p><div class="row"><button data-copy="credits" class="btn" type="button">复制致谢文本 ⧉</button><a href="CREDITS.zh-CN.txt">查看 TXT ↗</a></div></div>
+      </div>
+    </section>
+  </main>
+  <footer><div><b>POWDER SNOW</b> <span>/ 1.0.0</span><p>代码与文档 GPL-3.0-or-later　·　主提示词与自制拟音 CC BY 4.0</p></div><div><a href="NOTICE.md">许可范围</a><a href="docs/third-party.md">外部资源</a><a href="#start">回到顶部 ↑</a></div></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="manual"><h3>复制所选内容</h3><p>浏览器未开放剪贴板，请使用 Ctrl+C 或系统复制。</p><textarea id="plain" readonly aria-label="待复制的文字"></textarea><button id="close" class="bold" type="button">完成</button></dialog>
+</body>
+</html>

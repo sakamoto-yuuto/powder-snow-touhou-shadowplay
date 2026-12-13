@@ -1,0 +1,29 @@
+[
+  {
+    "start_ms": 0,
+    "end_ms": 2600,
+    "units": ["北", "を", "探", "す"],
+    "translation": "寻找北方",
+    "hits_ms": [0, 400, 950, 1210],
+    "motion": "rise",
+    "track": 12,
+    "arc": 45
+  },
+  {
+    "start_ms": 1200,
+    "end_ms": 3900,
+    "units": ["経路", " 07"],
+    "translation": "第七号路线",
+    "motion": "script",
+    "track": 6,
+    "arc": 0
+  },
+  {
+    "start_ms": 3900,
+    "end_ms": 7000,
+    "units": ["地", "図", "を", "更", "新"],
+    "translation": "地图已更新",
+    "motion": "pulse",
+    "step_ms": 110
+  }
+]

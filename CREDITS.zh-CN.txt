@@ -1,0 +1,12 @@
+《POWDER SNOW》黑白剪影制作致谢
+
+特别感谢 YILING0013 开源的 quad-retopology（四边面重拓扑与布线技能）。我们用它检查眼睑和眼窝的布线，也做了刘海、衣袖和裤腿的局部优化试验。眼周的 24 条测试环从四个不同位置重新选边，Blender 原生复选 96 次都与预期一致。谢谢你把这些细致的检查方法分享出来！
+https://github.com/YILING0013/quad-retopology
+
+作品与音乐出自《WHITE ALBUM》与《POWDER SNOW (Live Ver.)》。黑白剪影演出参考《Bad Apple!!》影绘。使用 Blender、FFmpeg 等工具制作，Codex 辅助编程与迭代。
+
+Motion adapted from Open Motion Project (https://accad.osu.edu/research/motion-lab/mocap-system-and-data) by ACCAD / The Ohio State University, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). The Female 1 and Male 1 recordings were trimmed, filtered and retargeted, with adjusted hand and foot placement.
+
+Motion adapted from The 100STYLE Dataset (https://www.ianxmason.com/100style/) – Ian Mason, Sebastian Starke and Taku Komura, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The HandsInPockets recordings were trimmed, filtered and retargeted, with adjusted hand and foot placement.
+
+Carnegie Mellon University Graphics Lab Motion Capture Database. The data used in this project was obtained from mocap.cs.cmu.edu (https://mocap.cs.cmu.edu/). The database was created with funding from NSF EIA-0196217.

@@ -1,0 +1,19 @@
+#version 430
+layout(local_size_x=128) in;
+layout(std430,binding=1) readonly buffer Samples {float cage[];};
+layout(std430,binding=2) readonly buffer Offset {uint spans[];};
+layout(std430,binding=3) readonly buffer Coeff {uvec2 coeff[];};
+layout(std430,binding=4) writeonly buffer Result {vec4 point[];};
+uniform uint count;
+vec3 xyz(uint i){return vec3(cage[i*3],cage[i*3+1],cage[i*3+2]);}
+void main(){
+    uint i=gl_GlobalInvocationID.x;
+    if(i>=count)return;
+    uint p=spans[i];uint q=spans[i+1];
+    vec3 value=vec3(.0);
+    for(uint j=p;j<q;j++){
+        uvec2 row=coeff[j];
+        value+=xyz(row.x)*uintBitsToFloat(row.y);
+    }
+    point[i]=vec4(value,1.);
+}
