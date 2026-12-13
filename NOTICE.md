@@ -12,10 +12,10 @@ This program is free software. You can redistribute it and/or modify it under th
 
 下列部分由 Powder Snow contributors 按 [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) 授权。在有相应权利的范围内，允许复制、改编与商业使用。分享时保留署名、来源、许可链接并说明是否修改。[本地许可全文](LICENSES/CC-BY-4.0.txt)可离线阅读。
 
-- [PROMPT.zh-CN.txt](PROMPT.zh-CN.txt) 内的完整提示词，包括首页复制按钮提供的相同文字。
+- [《POWDER SNOW》复刻提示词](PROMPT-POWDER-SNOW.zh-CN.txt)和[同风格原创提示词](PROMPT.zh-CN.txt)，包括首页复制按钮与发行页单独下载提供的相同文字。
 - [拟音库](kits/foley/bank/) 中的 14 个自制效果声和 `audition.wav` 合辑。生成器与检测程序适用上面的代码许可。
 
-改编提示词时，可以在作品说明或仓库里写「提示词改编自 Powder Snow contributors 的 Powder Snow 1.0.0 / PROMPT.zh-CN.txt，CC BY 4.0，https://creativecommons.org/licenses/by/4.0/ ，已调整故事与输入」。使用音效时将内容名换成实际文件名，按实际情况标记改动。公开来源为 [Powder Snow](https://github.com/sakamoto-yuuto/powder-snow)，请一并附上。
+改编提示词时，可以在作品说明或仓库里写「提示词改编自 Powder Snow contributors 的 Powder Snow · Touhou Shadowplay 1.0.1 / PROMPT.zh-CN.txt，CC BY 4.0，https://creativecommons.org/licenses/by/4.0/ ，已调整故事与输入」。使用另一份提示词或音效时将内容名换成实际文件名，按实际情况标记改动。公开来源为 [Powder Snow · Touhou Shadowplay](https://github.com/sakamoto-yuuto/powder-snow-touhou-shadowplay)，请一并附上。
 
 ## 其他权利
 

@@ -1,4 +1,4 @@
-"""Build offline search, prompt and crystal buffers from this release. Requires NumPy."""
+"""Build offline search, both prompts and crystal buffers from this release. Requires NumPy."""
 from __future__ import annotations
 
 import csv
@@ -11,6 +11,29 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "kits/stage"))
 import crystal  # noqa: E402
+
+
+def reference_cuts():
+    """Check the two finished MV timelines independently of the short original exercise."""
+    with (ROOT / "examples/powder-snow-cuts.csv").open("r", encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert {row["edition"] for row in rows} == {"live", "tv"}
+    for edition, count, total in (("live", 129, 27072), ("tv", 105, 26790)):
+        group = [row for row in rows if row["edition"] == edition]
+        assert len(group) == count
+        edge = chapter = 0
+        for i, row in enumerate(group, 1):
+            start, end = int(row["start_frame"]), int(row["end_exclusive"])
+            assert int(row["shot"]) == i and start == edge and end > start
+            if int(row["chapter"]) != chapter:
+                chapter += 1
+                anchor = start
+                title = row["chapter_title"]
+            assert int(row["chapter"]) == chapter and int(row["chapter_start_frame"]) == anchor
+            assert title and row["chapter_title"] == title
+            edge = end
+        assert edge == total and chapter == 10
+    return rows
 
 
 def payload():
@@ -33,8 +56,15 @@ def payload():
                for s in shots for i in s["boards"].split("|"))
     assert all(int(s["start_frame"]) <= int(s["cue_frame"]) < int(s["end_exclusive"]) and
                int(s["cue_ms"]) * 60 == int(s["cue_frame"]) * 1000 for s in shots if s["cue_ms"])
+    cuts = reference_cuts()
+    special = (ROOT / "PROMPT-POWDER-SNOW.zh-CN.txt").read_text("utf-8")
+    for row in cuts:
+        if row["start_frame"] == row["chapter_start_frame"]:
+            assert f'\n{int(row["start_frame"]):05d}　' in special
     v, f, buff = crystal.gem()
-    return {"prompt": (ROOT / "PROMPT.zh-CN.txt").read_text("utf-8"),
+    return {"cutsCsv": (ROOT / "examples/powder-snow-cuts.csv").read_text("utf-8"),
+            "shotsCsv": (ROOT / "examples/shots.csv").read_text("utf-8"),
+            "powder": special, "prompt": (ROOT / "PROMPT.zh-CN.txt").read_text("utf-8"),
             "credits": (ROOT / "CREDITS.zh-CN.txt").read_text("utf-8"), "shots": shots, "files": files,
             "crystal": [v.round(6).ravel().tolist(), f.ravel().tolist(),
                         [round(float(c), 4) for c in buff[::3, -1]]]}

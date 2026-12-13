@@ -17,7 +17,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 KIT = ROOT / "kits"
 MANIFEST = "SHA256SUMS.txt"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 ENV = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1",
            OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
 

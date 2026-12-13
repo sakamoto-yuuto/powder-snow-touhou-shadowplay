@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light">
-  <title>POWDER SNOW · 黑白剪影制作工具</title>
+  <title>Powder Snow · Touhou Shadowplay | 黑白剪影制作工具</title>
   <link rel="stylesheet" href="portal/site.css">
   <script defer src="portal/data.js"></script>
   <script defer src="portal/site.js"></script>
@@ -16,20 +16,21 @@
   <header class="mast" id="start">
     <a class="mark" href="#start"><b aria-hidden="true">✳</b><span>POWDER SNOW</span></a>
     <nav aria-label="章节导航">
-      <a href="#kits">工具</a><a href="#prompt">提示词</a><a href="#story">分镜</a><a href="#library">源码</a><a href="#thanks">致谢</a>
+      <a href="#kits">工具</a><a href="#prompt">两套提示词</a><a href="#story">分镜</a><a href="#library">源码</a><a href="#thanks">致谢</a>
     </nav>
-    <span class="edition">OPEN&nbsp;&nbsp; / &nbsp;&nbsp;01</span>
+    <span class="edition">TOUHOU SHADOWPLAY</span>
   </header>
   <main id="main">
     <noscript>静态文档可直接从 <a href="README.md">README.md</a> 阅读。开启 JavaScript 可使用复制、检索及三维预览。</noscript>
     <section class="cover" aria-labelledby="head">
       <div class="cover-text">
-        <p class="eyebrow"><i></i> 黑白剪影制作工具<span>V 1.0.0</span></p>
+        <p class="eyebrow"><i></i> 黑白剪影制作工具<span>V 1.0.1</span></p>
         <h1 id="head">POWDER<br><em>SNOW</em></h1>
         <p class="intro">从指尖接住道具的那一帧，到最后一句字幕淡出。<br>把这支剪影 MV 的做法拆开，交给下一位创作者。</p>
         <div class="row">
-          <button class="bold" data-copy="prompt" type="button">复制制作提示词 <span>⧉</span></button>
-          <a class="btn" href="kits/titles/demo.html">打开排字台 <span>↗</span></a>
+          <button class="bold" data-copy="powder" type="button">复制本片提示词 <span aria-hidden="true">⧉</span></button>
+          <button class="btn" data-copy="prompt" type="button">复制通用提示词 <span aria-hidden="true">⧉</span></button>
+          <a class="edit-link" href="kits/titles/demo.html">打开排字台 <span>↗</span></a>
         </div>
       </div>
       <figure class="cover-art">
@@ -49,14 +50,26 @@
       </div>
     </section>
     <section class="chapter" id="prompt">
-      <div class="section-title"><small>02 / DIRECTION</small><h2>一份可复用的制作委托</h2><a href="docs/reproduce.md">看复现指南 ↗</a></div>
+      <div class="section-title"><small>02 / DIRECTION</small><h2>这次，想拍哪一支？</h2><a href="docs/reproduce.md">看复现指南 ↗</a></div>
+      <div class="chooser" role="group" aria-label="预览提示词">
+        <button type="button" id="pick-powder" aria-pressed="true" aria-controls="prompt-copy brief">复刻《POWDER SNOW》</button>
+        <button type="button" id="pick-prompt" aria-pressed="false" aria-controls="prompt-copy brief">换一首歌，同风格原创</button>
+      </div>
       <div class="prompt-grid">
-        <div><small class="accent">CODEX &nbsp; / &nbsp; GPT-6.3 ASTRA</small>
-          <p>准备自己的歌曲和可用素材，把它们放在 <code>inputs/</code>。复制这 22 条制作要求，在最后加上你的故事，或者从一张折成小船的排练单开始。</p>
-          <p>先看 12 秒试段，逐帧核对重心、接物与反色，再铺开全曲。提示词不会还原未提供的角色、音源或原始工程。</p>
-          <div class="row"><button data-copy="prompt" type="button" class="bold">复制全文 <span>⧉</span></button><a class="btn" href="PROMPT.zh-CN.txt" download>保存 TXT ↓</a></div>
+        <div id="prompt-copy">
+          <small class="accent">CODEX &nbsp; / &nbsp; GPT-6.3 ASTRA</small>
+          <div id="about-powder">
+            <p>从冬弥站在唱片店外，到男孩手里的挂绳切成成年人的空手。用自己的授权素材复刻这一版黑白影绘，或选择从病房走向夏日山路的 TV 版。</p>
+            <p>音乐版 129 镜，TV 版 105 镜。<a href="examples/powder-snow-cuts.csv" download>下载两版切点表 ↓</a></p>
+            <div class="row"><button data-copy="powder" type="button" class="bold">复制本片提示词 <span aria-hidden="true">⧉</span></button><a class="btn" href="PROMPT-POWDER-SNOW.zh-CN.txt" download>保存 TXT ↓</a></div>
+          </div>
+          <div id="about-prompt" hidden>
+            <p>把自己的歌放在 <code>inputs/</code>。从乐器第一次出现、和声加入或一次休止中，找出新故事的转折。人物、场景和节奏由这首歌决定。</p>
+            <p>适用于独唱、对唱、纯器乐。先做 12 秒试段，核对接物、重心和黑白反转。</p>
+            <div class="row"><button data-copy="prompt" type="button" class="bold">复制通用提示词 <span aria-hidden="true">⧉</span></button><a class="btn" href="PROMPT.zh-CN.txt" download>保存 TXT ↓</a></div>
+          </div>
         </div>
-        <pre id="brief" tabindex="0" aria-label="完整制作提示词"></pre>
+        <pre id="brief" tabindex="0" aria-label="本片复刻提示词"></pre>
       </div>
     </section>
     <section class="chapter" id="story">
@@ -88,7 +101,7 @@
       </div>
     </section>
   </main>
-  <footer><div><b>POWDER SNOW</b> <span>/ 1.0.0</span><p>代码与文档 GPL-3.0-or-later　·　主提示词与自制拟音 CC BY 4.0</p></div><div><a href="NOTICE.md">许可范围</a><a href="docs/third-party.md">外部资源</a><a href="#start">回到顶部 ↑</a></div></footer>
+  <footer><div><b>POWDER SNOW</b> <span>/ 1.0.1</span><p>代码与文档 GPL-3.0-or-later　·　两份提示词与自制拟音 CC BY 4.0</p></div><div><a href="NOTICE.md">许可范围</a><a href="docs/third-party.md">外部资源</a><a href="#start">回到顶部 ↑</a></div></footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="manual"><h3>复制所选内容</h3><p>浏览器未开放剪贴板，请使用 Ctrl+C 或系统复制。</p><textarea id="plain" readonly aria-label="待复制的文字"></textarea><button id="close" class="bold" type="button">完成</button></dialog>

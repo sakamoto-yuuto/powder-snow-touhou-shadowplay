@@ -23,10 +23,49 @@
     }
   }
   $("close").onclick = () => $("manual").close();
-  $("brief").textContent = data.prompt;
+  const choice = {powder: "本片复刻提示词", prompt: "同风格原创提示词", credits: "完整致谢文本"};
+  function pick(key) {
+    for (const k of ["powder", "prompt"]) {
+      $("pick-" + k).setAttribute("aria-pressed", String(k === key));
+      $("about-" + k).hidden = k !== key;
+    }
+    const preview = $("brief");
+    preview.textContent = data[key];
+    preview.setAttribute("aria-label", choice[key]);
+    preview.scrollTop = 0;
+  }
+  $("pick-powder").onclick = () => pick("powder");
+  $("pick-prompt").onclick = () => pick("prompt");
+  pick("powder");
   for (const button of document.querySelectorAll("[data-copy]")) {
     const key = button.dataset.copy;
-    button.onclick = () => copy(data[key], key === "prompt" ? "已复制整段制作提示词" : "已复制完整致谢文本");
+    button.onclick = () => {
+      if (key !== "credits") pick(key);
+      copy(data[key], "已复制" + choice[key]);
+    };
+  }
+  // file: pages can open adjacent text files in the active tab instead of saving them.
+  // Retain real links for readers without scripts and export the same UTF-8 bytes locally.
+  const downloads = new Map([
+    ["PROMPT-POWDER-SNOW.zh-CN.txt", data.powder], ["PROMPT.zh-CN.txt", data.prompt],
+    ["examples/powder-snow-cuts.csv", data.cutsCsv], ["examples/shots.csv", data.shotsCsv]
+  ]);
+  for (const link of document.querySelectorAll("a[download]")) {
+    const path = link.getAttribute("href");
+    if (!downloads.has(path)) continue;
+    link.addEventListener("click", e => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      e.preventDefault();
+      const type = (path.endsWith(".csv") ? "text/csv" : "text/plain") + ";charset=utf-8";
+      const url = URL.createObjectURL(new Blob([downloads.get(path)], {type}));
+      const save = node("a");
+      save.href = url;
+      save.download = path.split("/").pop();
+      document.body.append(save);
+      save.click();
+      save.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    });
   }
   const tools = [
     ["model", "FORM", "静态人台", "用水平截面检查下颌与鼻尖的变化。另有体素重建、四边形控制网与手足示例。", "python snow.py check blender"],
