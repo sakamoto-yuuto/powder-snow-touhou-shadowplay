@@ -1,8 +1,12 @@
 # Powder Snow · Touhou Shadowplay
 
-**1.0.1**　|　《白色相簿》黑白剪影 MV 制作工具　|　Windows 实测　|　离线使用
+**工具包 1.0.1　·　人物模型 1.0.0**　|　《白色相簿》黑白剪影 MV 制作工具　|　Windows 实测　|　离线使用
 
 [下载完整工具包](https://github.com/sakamoto-yuuto/powder-snow-touhou-shadowplay/releases/latest)　·　[《POWDER SNOW》复刻提示词](PROMPT-POWDER-SNOW.zh-CN.txt)　·　[同风格原创提示词](PROMPT.zh-CN.txt)　·　[复现指南](docs/reproduce.md)　·　[致谢](ACKNOWLEDGEMENTS.md)
+
+**[下载 Blender 人物模型](https://github.com/sakamoto-yuuto/powder-snow-touhou-shadowplay/releases/download/models-v1.0.0/powder-snow-models-1.0.0.zip)**　·　[模型清单与摆姿指南](models/README.md)　·　[NumPy 数据与校验值](https://github.com/sakamoto-yuuto/powder-snow-touhou-shadowplay/releases/tag/models-v1.0.0)
+
+森川由绮、绪方理奈和藤井冬弥共 10 份可编辑工程，包含 7 套影绘绑定、V18 双人静态造型和 2 份彩色返场模型。用 Blender 5.2.2 LTS 打开，首次摆姿可直接选 01、02、03。人物模型单独下载，代码仓库和工具包不含大体积工程。
 
 ![离线工具首页和由舞台网格生成的黑白雪晶](docs/preview.png)
 
@@ -54,4 +58,4 @@ python snow.py find hand contact
 
 - 使用哪个模块就安装哪部分依赖。[实测环境与验证命令](docs/checks.md)区分了离线页面、标准库、科学计算、FFmpeg、Blender 和 OpenGL。
 - 本项目自行编写的代码与一般文档用 [GPL-3.0-or-later](LICENSE)。两份提示词及 15 个自制音频文件用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。详见[许可范围](NOTICE.md)。
-- 原作音画、录音、歌词与对白、角色预设、原始动捕、字体和生产工程未随包发布。运行示例无须下载这些文件。成片、音乐和人物形象的权利需单独确认。[外部资源](docs/third-party.md) · [投稿致谢文本](CREDITS.zh-CN.txt)
+- [模型包](models/README.md)采用 CC BY 4.0 的范围限于发布者有权许可的自制建模贡献和模型说明。《WHITE ALBUM》© AQUAPLUS。原作角色与设定的权利另计。原作音画、歌词与对白、原始动捕、字体和完整演出工程未随包发布。[外部资源](docs/third-party.md) · [投稿致谢文本](CREDITS.zh-CN.txt)
